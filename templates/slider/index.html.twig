@@ -1,0 +1,48 @@
+{% block slider %}
+<div class="jumbotron-container">
+	<div class="jumbotron-left">
+		<h2 class="jumbotron-header">Trouvez le cadre parfait
+			<br>pour vos événements, alliant
+			<br>confort et élégance.</h2>
+		<p>Nous nous engageons à vous offrir un espace idéal avec un service de qualité,
+			<br>à des tarifs attractifs et accessibles.</p>
+		<a href="{{ path('app_salles') }}" class="btn btn-fill btn-large">Réserver maintenant</a>
+	</div>
+	<div class="jumbotron-right">
+		<div class="form-container">
+			<h3>Recherchez la salle idéale pour votre événement</h3>
+			<p>Renseignez vos critères pour affiner votre recherche :</p>
+
+			{{ form_start(form, { 'action': path('salle_recherche'), 'method': 'POST', 'class': 'jumbotron-form' }) }}
+
+			<div class="form-group">
+				<label for="{{ form.date.vars.id }}">{{ form.date.vars.label }}</label>
+				{{ form_widget(form.date, { 'attr': { 'placeholder': 'Date de l\'événement', 'class': 'form-control' } }) }}
+				</div>
+
+				<div class="form-group">
+					<label for="{{ form.startTime.vars.id }}">{{ form.startTime.vars.label }}</label>
+					{{ form_widget(form.startTime, { 'attr': { 'placeholder': 'Heure de début', 'class': 'form-control' } }) }}
+				</div>
+
+				<div class="form-group">
+					<label for="{{ form.endTime.vars.id }}">{{ form.endTime.vars.label }}</label>
+					{{ form_widget(form.endTime, { 'attr': { 'placeholder': 'Heure de fin', 'class': 'form-control' } }) }}
+				</div>
+
+				<div class="form-group">
+					<label for="{{ form.capacite.vars.id }}">{{ form.capacite.vars.label }}</label>
+					{{ form_widget(form.capacite, { 'attr': { 'placeholder': 'Capacité (nombre de personnes)', 'class': 'form-control', 'min': 1 } }) }}
+				</div>
+				<br>
+				<div class="form-group">
+					<button type="submit" class="btn btn-fill btn-mediu">Vérifier la disponibilité</button>
+				</div>
+
+				{{ form_end(form) }}
+			</div>
+		</div>
+	</div>
+	{{ encore_entry_link_tags('home') }}
+
+{% endblock %}

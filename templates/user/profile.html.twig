@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Profile
+{% endblock %}
+
+
+{% block body %}
+
+	{% include 'header/index.html.twig'%}
+
+	<div class="container mt-4">
+		<div class="row">
+			<div class="col-lg-6 mb-4">
+				<div class="card">
+					<div class="card-body text-center">
+						<h5 class="my-3">{{ form.nom.vars.value }}</h5>
+						<p class="text-muted mb-1">{{ form.prenom.vars.value }}</p>
+						<p class="text-muted mb-4">{{ form.email.vars.value }}</p>
+						<div class="d-flex justify-content-center mb-2">
+							<a href="{{ path('app_profile_reservations') }}" class="btn btn-primary">Réservation</a>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<!-- Deuxième carte -->
+		<div class="container mt-4">
+			<h1>Modifier mon profil</h1>
+			<div class="row">
+				<div class="col-lg-6 mb-4">
+					<div class="card">
+						<div class="card-body">
+							{{ form_start(form) }}
+							<div class="row mb-3">
+								<div class="col-sm-4">
+									<label for="form_nom" class="mb-0">Nom</label>
+								</div>
+								<div class="col-sm-8">
+									{{ form_row(form.nom, { 'attr': {'class': 'form-control'} }) }}
+								</div>
+							</div>
+							<div class="row mb-3">
+								<div class="col-sm-4">
+									<label for="form_prenom" class="mb-0">Prénom</label>
+								</div>
+								<div class="col-sm-8">
+									{{ form_row(form.prenom, { 'attr': {'class': 'form-control'} }) }}
+								</div>
+							</div>
+							<div class="row mb-3">
+								<div class="col-sm-4">
+									<label for="form_email" class="mb-0">Email</label>
+								</div>
+								<div class="col-sm-8">
+									{{ form_row(form.email, { 'attr': {'class': 'form-control'} }) }}
+								</div>
+							</div>
+							<div class="row mb-3">
+								<div class="col-sm-4">
+									<label for="form_currentPassword" class="mb-0">Mot de passe actuel</label>
+								</div>
+								<div class="col-sm-8">
+									{{ form_row(form.currentPassword, { 'attr': {'class': 'form-control'} }) }}
+								</div>
+							</div>
+							<div class="row mb-3">
+								<div class="col-sm-4">
+									<label for="form_plainPassword" class="mb-0">Nouveau mot de passe</label>
+								</div>
+								<div class="col-sm-8">
+									{{ form_row(form.plainPassword, { 'attr': {'class': 'form-control'} }) }}
+								</div>
+							</div>
+
+							<div class="d-flex justify-content-center mb-2">
+								<button class="btn btn-primary" type="submit">Mettre à jour</button>
+							</div>
+							{{ form_end(form) }}
+
+							{% for message in app.flashes('success') %}
+								<div class="alert alert-success">{{ message }}</div>
+							{% endfor %}
+							{% for message in app.flashes('error') %}
+								<div class="alert alert-danger">{{ message }}</div>
+							{% endfor %}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	{% include 'footer/index.html.twig'%}
+
+{% endblock %}

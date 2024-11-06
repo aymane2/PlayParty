@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	-
+	Annulation de paiement
+{% endblock %}
+{% include 'header/index.html.twig'%}
+
+{% block body %}
+	<h1>Le paiement a été annulé</h1>
+	<p>{{ message }}</p>
+	<p>Vous pouvez réessayer ou contacter notre support pour plus d'assistance.</p>
+	<a href="{{ path('home_page') }}">Retour à l'accueil</a>
+
+	{% include 'footer/index.html.twig'%}
+
+{% endblock %}

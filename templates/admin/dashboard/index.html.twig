@@ -1,0 +1,78 @@
+{# templates/admin/dashboard.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Tableau de bord Admin
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig'%}
+
+	<div class="container">
+		<h1 class="mt-4">Tableau de bord Administrateur</h1>
+
+		<div
+			class="row mt-5">
+			<!-- Gestion des Salles -->
+			<div class="col-md-3">
+				<div class="card mb-4">
+					<div class="card-body">
+						<h5 class="card-title">Gestion des Salles</h5>
+						<p class="card-text">Créer, modifier ou supprimer des salles.</p>
+						<a href="{{ path('admin_salles') }}" class="btn btn-primary">Gérer les salles</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- Gestion des Utilisateurs -->
+			<div class="col-md-3">
+				<div class="card mb-4">
+					<div class="card-body">
+						<h5 class="card-title">Gestion des Utilisateurs</h5>
+						<p class="card-text">Modifier ou supprimer les utilisateurs.</p>
+						<a href="{{ path('admin_utilisateurs') }}" class="btn btn-primary">Gérer les utilisateurs</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- Gestion des Réservations -->
+			<div class="col-md-3">
+				<div class="card mb-4">
+					<div class="card-body">
+						<h5 class="card-title">Gestion des Réservations</h5>
+						<p class="card-text">Voir et gérer les réservations.</p>
+						<a href="{{ path('admin_reservations') }}" class="btn btn-primary">Gérer les réservations</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- Gestion des Disponibilités -->
+			<div class="col-md-3">
+				<div class="card mb-4">
+					<div class="card-body">
+						<h5 class="card-title">Gestion des Disponibilités</h5>
+						<p class="card-text">Vérifier les disponibilités des salles.</p>
+						<a href="{{ path('admin_disponibilites') }}" class="btn btn-primary">Vérifier les disponibilités</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- Gestion des Emails -->
+			<div class="col-md-3">
+				<div class="card mb-4">
+					<div class="card-body">
+						<h5 class="card-title">Gestion des Courriels</h5>
+						<p class="card-text">Consultez les courriels envoyés ou reçus par chaque utilisateur.</p>
+						<a href="{{ path('admin_emails') }}" class="btn btn-primary">Accéder aux Courriels</a>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	{% include 'footer/index.html.twig'%}
+
+{% endblock %}

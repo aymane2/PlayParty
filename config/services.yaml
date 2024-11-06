@@ -1,0 +1,58 @@
+# config/services.yaml
+
+parameters:
+    photos_directory: '%kernel.project_dir%/public/uploads/photos'
+    env(MONGODB_URL): 'mongodb://localhost:27017'
+    env(MONGODB_DB): 'projet'
+
+services:
+    # Default configuration for services
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    # PayPal service configuration
+    App\Service\PayPalService:
+        arguments:
+            $clientId: '%env(PAYPAL_CLIENT_ID)%'
+            $clientSecret: '%env(PAYPAL_CLIENT_SECRET)%'
+            $mode: '%env(PAYPAL_MODE)%'
+
+    # AdminEmailController service configuration
+    App\Controller\Admin\AdminEmailController:
+        arguments:
+            $emailHistoryService: '@App\Service\EmailHistoryService'
+
+    # Email Verifier service configuration
+    App\Security\EmailVerifier:
+        arguments:
+            $mailer: '@mailer.mailer'
+            $router: '@router'
+            $tokenGenerator: '@security.csrf.token_manager'
+            $userRepository: '@App\Repository\UserRepository'
+
+    # Updated services configuration to address deprecations
+    annotations.cached_reader:
+        public: false
+        class: Doctrine\Common\Annotations\PsrCachedReader
+        arguments:
+            - '@annotations.reader'
+            - '@cache.annotations'
+        tags:
+            - { name: 'annotations.cached_reader' }
+
+    annotations.reader:
+        public: false
+        class: Doctrine\Common\Annotations\AnnotationReader
+
+    # Makes classes in src/ available to be used as services
+    # This creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    # Add more service definitions when explicit configuration is needed
+    # Please note that last definitions always *replace* previous ones

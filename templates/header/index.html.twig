@@ -1,0 +1,57 @@
+{% block header %}
+	<header>
+		<div class="header-container">
+			<nav class="header-nav-bar">
+				<div class="header-nav-logo">
+					<a href="{{ path('home_page')}}">
+						<img src="{{ asset('uploads/photos/play.png' ) }}" alt="Play Party logo" class="header-nav-logo">
+					</a>
+				</div>
+				<ul class="header-nav-lists">
+					<li class="header-nav-list">
+						<a class="header-nav-link header-active" href="{{ path('home_page')}}">Home</a>
+					</li>
+					<li class="header-nav-list">
+						<a class="header-nav-link" href="{{ path('app_salles')}}">Salles</a>
+					</li>
+					<li class="header-nav-list">
+						<a class="header-nav-link" href="{{ path('app_contact')}}">Contact Us</a>
+					</li>
+
+					{% if app.user %}
+						{# Si l'admin est connecté #}
+						{% if is_granted('ROLE_ADMIN') %}
+							{# Si l'utilisateur est un administrateur #}
+							<li class="header-nav-list">
+								<a class="header-btn header-btn-custom" href="{{ path('admin_dashboard')}}">Admin Dashboard</a>
+							</li>
+							<li class="header-nav-list">
+								<a class="header-btn header-btn-custom" href="{{ path('admin_profile')}}">Profil</a>
+							</li>
+						{% else %}
+							{# Si l'utilisateur est un utilisateur standard #}
+							<li class="header-nav-list">
+								<a class="header-btn header-btn-custom" href="{{ path('profile_page')}}">Profil</a>
+							</li>
+						{% endif %}
+					{% else %}
+						{# Si l'utilisateur n'est pas connecté, afficher Inscription et S'identifier #}
+						<li class="header-nav-list">
+							<a class="header-btn header-btn-custom" href="{{ path('register_page')}}">Inscription</a>
+						</li>
+						<li class="header-nav-list">
+							<a class="header-btn header-btn-custom" href="{{ path('login_page')}}">S'identifier</a>
+						</li>
+					{% endif %}
+				</ul>
+
+				<div class="header-hamburger-icon">
+					<div class="header-hamburger-line-1"></div>
+					<div class="header-hamburger-line-2"></div>
+					<div class="header-hamburger-line-3"></div>
+				</div>
+			</nav>
+		</div>
+	</header>
+	{{ encore_entry_link_tags('header') }}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emails de
+	{{ userEmail }}
+{% endblock %}
+
+{% block body %}
+	<h1>Emails pour
+		{{ userEmail }}</h1>
+
+	<ul>
+		{% for email in emails %}
+			<li>{{ email.sentAt|date('Y-m-d H:i:s') }}:
+				{{ email.content }}</li>
+		{% endfor %}
+	</ul>
+{% endblock %}

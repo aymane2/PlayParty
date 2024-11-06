@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Mes Réservations
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig'%}
+
+	<h1>Mes Réservations</h1>
+
+	{% if reservations is empty %}
+		<p>Vous n'avez aucune réservation pour le moment.</p>
+	{% else %}
+		<table class="table">
+			<thead>
+				<tr>
+					<th scope="col">#</th>
+					<th scope="col">Salle</th>
+					<th scope="col">Date</th>
+					<th scope="col">Statut</th>
+					<th scope="col">Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for reservation in reservations %}
+					<tr>
+						<th scope="row">{{ loop.index }}</th>
+						<td>{{ reservation.salle.nom }}</td>
+						<td>{{ reservation.date|date('d/m/Y H:i') }}</td>
+						<td>{{ reservation.status }}</td>
+						<td>
+							<a href="{{ path('app_reservation_details', { id: reservation.id }) }}" class="btn btn-info btn-sm">Détails</a>
+							<a href="{{ path('app_reservation_cancel', { id: reservation.id }) }}" class="btn btn-danger btn-sm">Annuler</a>
+						</td>
+					</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	{% endif %}
+	{% include 'footer/index.html.twig'%}
+
+
+{% endblock %}

@@ -1,0 +1,139 @@
+{% block content %}
+
+	<!-- Trouvez la salle idéale pour vos événements -->
+	<div class="enjoy-container">
+		<div class="enjoy-header">
+			<h2 class="enjoy-heading">Profitez d'un cadre unique
+				<br>pour vos événements</h2>
+			<hr class="horizontal">
+			<p>Nous offrons un cadre parfait combinant élégance et confort,
+				<br>idéal pour des événements de tout type et de toute taille.</p>
+		</div>
+		<div class="enjoy-services">
+			<div class="first-col">
+				<div class="upper">
+					<span>
+						<img src="#" alt="icône de disponibilité" class="enjoy__clock-icon">
+					</span>
+					<h3>Disponibilité 24h/24</h3>
+					<p>Réservez en toute flexibilité avec un service disponible 24h/24 pour répondre à vos besoins.</p>
+				</div>
+				<div class="lower">
+					<span>
+						<img src="#" alt="icône de bien-être" class="enjoy__fitness-icon">
+					</span>
+					<h3>Espaces de Bien-être</h3>
+					<p>Accédez à des installations de bien-être pour détendre vos invités lors de vos événements.</p>
+				</div>
+			</div>
+			<div class="sec-col">
+				<div class="upper">
+					<span>
+						<img src="#" alt="icône de restauration" class="enjoy__coffee-icon">
+					</span>
+					<h3>Service de Restauration</h3>
+					<p>Découvrez une sélection de menus et services adaptés pour vos réceptions et événements.</p>
+				</div>
+				<div class="lower">
+					<span>
+						<img src="#" alt="icône Wi-Fi" class="enjoy__wifi-icon">
+					</span>
+					<h3>Accès Wi-Fi Gratuit</h3>
+					<p>Profitez d'une connexion Wi-Fi gratuite et rapide pour vous et vos invités.</p>
+				</div>
+			</div>
+			<div class="third-col cont">
+				<img src="#" alt="icône vidéo" class="enjoy__play-icon">
+				<img src="#" alt="femme dans une piscine" class="third-col-video">
+			</div>
+		</div>
+	</div>
+
+	<section
+		class="special-offers">
+		<!-- Texte principal -->
+		<div class="page-header-container">
+			<h2 class="page-header">L’élégance en toute simplicité</h2>
+		</div>
+		<div class="row center-lg">
+			<div class="col image-col right-marg">
+				<img src="#" alt="image de salle" class="small-image">
+				<img src="#" alt="image de salle" class="small-image">
+				<img src="#" alt="image de salle" class="small-image img-hide">
+				<div class="side-by-side-container">
+					<div class="large-image-container">
+						<img src="#" alt="grande image de salle" class="large-image">
+					</div>
+					<section class="stacked-image-container">
+						<div><img src="#" alt="image de salle" class="small-image"></div>
+						<div><img src="#" alt="image de salle" class="small-image"></div>
+					</section>
+				</div>
+			</div>
+			<div class="col">
+				<p class="offers-sub-title">
+					Nos salles sont conçues par des experts en aménagement et<br>
+					offrent un cadre unique pour des événements inoubliables.
+				</p>
+				<ul class="offers-list">
+					<li>
+						<div>
+							<img src="#" alt="icône de validation" class="list-icon">
+							<p class="list-text">Salle Standard</p>
+						</div>
+					</li>
+					<li>
+						<div>
+							<img src="#" alt="icône de validation" class="list-icon">
+							<p class="list-text">Salle Executive</p>
+						</div>
+					</li>
+					<li>
+						<div>
+							<img src="#" alt="icône de validation" class="list-icon">
+							<p class="list-text">Suite Prestige</p>
+						</div>
+					</li>
+				</ul>
+				<a href="#" class="btn btn-fill btn-large centered">En savoir plus</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Avis des clients -->
+	<div class="review-container">
+		<div class="review-header">
+			<h2 class="review-title">
+				Avis des clients
+			</h2>
+			<hr class="horizontal">
+			<p>Nous sommes fiers des retours positifs de nos clients.<br>
+				Découvrez leurs expériences chez nous.</p>
+		</div>
+		<div class="cards-container">
+			<div class="card">
+				<img src="#" alt="" class="card-avi">
+				<h2 class="card-title">Paul Dupont</h2>
+				<h3 class="card-subtitle">Paris, France</h3>
+				<p class="card-desc">Une équipe formidable et un cadre parfait pour notre séminaire. Un service irréprochable !</p>
+			</div>
+			<div class="card">
+				<img src="#" alt="" class="card-avi">
+				<h2 class="card-title">Sophie Martin</h2>
+				<h3 class="card-subtitle">Lyon, France</h3>
+				<p class="card-desc">L'endroit idéal pour organiser des événements professionnels. Nos invités ont adoré !</p>
+			</div>
+			<div class="card">
+				<img src="#" alt="" class="card-avi">
+				<h2 class="card-title">Alex Lefevre</h2>
+				<h3 class="card-subtitle">Marseille, France</h3>
+				<p class="card-desc">Cadre splendide et service haut de gamme. À recommander pour tous types d'événements !</p>
+			</div>
+		</div>
+	</div>
+
+	{{ encore_entry_link_tags('home')}}
+	{{ encore_entry_link_tags('accesibility')}}
+	{{ encore_entry_script_tags('homejs')}}
+
+{% endblock %}

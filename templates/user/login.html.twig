@@ -1,0 +1,56 @@
+{% extends "base.html.twig" %}
+
+{% block title %}
+	{{ parent() }}
+	- Login
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig'%}
+	{% if error %}
+		<div class="alert alert-danger">
+			{{ error.messageKey|trans(error.messageData, 'security') }}
+		</div>
+
+		{% for message in app.flashes('error') %}
+			<div class="flash-error">{{ message }}</div>
+		{% endfor %}
+
+	{% endif %}
+
+	<div class="form-body">
+		<div class="row justify-content-center">
+			<div class="form-holder">
+				<div class="form-content text-center">
+					<div class="form-items">
+						<h3>Log In</h3>
+						<form
+							class="requires-validation" novalidate action="{{ path('login_page') }}" method="POST">
+							{# Token CSRF pour la sécurité #}
+							<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+							<div class="col-md-12">
+								<input class="form-control" type="email" name="email" placeholder="E-mail Address" required>
+								<div class="valid-feedback">Email field is valid!</div>
+								<div class="invalid-feedback">Email field cannot be blank!</div>
+							</div>
+
+							<div class="col-md-12">
+								<input class="form-control" type="password" name="password" placeholder="Password" required>
+								<div class="valid-feedback">Password field is valid!</div>
+								<div class="invalid-feedback">Password field cannot be blank!</div>
+							</div>
+
+							<div class="form-button mt-3">
+								<button id="submit" type="submit" class="btn btn-primary">Log In</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{% include 'footer/index.html.twig'%}
+
+{% endblock %}

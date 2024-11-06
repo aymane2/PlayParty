@@ -1,0 +1,25 @@
+{# templates/admin/reservations/edit.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Modifier la Réservation
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig'%}
+
+	<div class="container mt-4">
+		<h1>Modifier la Réservation #{{ reservation.id }}</h1>
+
+		{{ form_start(form) }}
+		{{ form_widget(form) }}
+		<button class="btn btn-primary mt-3">Enregistrer</button>
+		{{ form_end(form) }}
+
+		<a href="{{ path('admin_reservations') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+	</div>
+	{% include 'footer/index.html.twig'%}
+
+{% endblock %}

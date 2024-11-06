@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Nous Contacter
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig' %}
+
+	<main>
+		<div
+			class="container">
+			<!-- En-tête avec le titre de la page et une description -->
+			<div class="header">
+				<h2>Nous Contacter</h2>
+				<hr/>
+				<p>Vous souhaitez établir un partenariat, avez une question, une réclamation ou un retour ? Remplissez le formulaire ci-dessous.</p>
+			</div>
+			<!-- Fin de l'en-tête -->
+
+			<!-- Section principale contenant le formulaire et les informations de contact -->
+			<div class="main">
+				<div
+					class="contact">
+					<!-- Début du formulaire -->
+					<div class="contact-form">
+						{{ form_start(form) }}
+						<div class="contact-detail">
+							{{ form_row(form.name) }}
+							{{ form_row(form.email) }}
+						</div>
+						{{ form_row(form.message) }}
+						<button type="submit" class="btn">ENVOYER LE MESSAGE</button>
+						{{ form_end(form) }}
+					</div>
+					<!-- Fin du formulaire -->
+
+					<!-- Informations de contact -->
+					<div class="contact-us">
+						<h3>Nos Coordonnées</h3>
+						<span>
+							<i style="font-size: 1.5rem;" class="fa fa-map-marker" aria-hidden="true"></i>
+							23, rue Fola Osibo, Quartier Lekki&nbsp;Phase&nbsp;1</span>
+						<span>
+							<i style="font-size: 1.5rem;" class="fa fa-phone" aria-hidden="true"></i>
+							+33 1 23 45 67 89</span>
+						<span>
+							<i style="font-size: 1.5rem;" class="fa fa-envelope-o" aria-hidden="true"></i>
+							contact@playparty.com</span>
+					</div>
+					<!-- Fin des informations de contact -->
+				</div>
+			</div>
+		</div>
+	</main>
+
+	{% include 'footer/index.html.twig' %}
+	{{ encore_entry_link_tags('accesibility') }}
+	{{ encore_entry_link_tags('contact-page') }}
+	{{ encore_entry_script_tags('homejs') }}
+{% endblock %}

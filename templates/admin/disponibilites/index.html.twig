@@ -1,0 +1,57 @@
+{# templates/admin/disponibilites/index.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Gestion des Disponibilités
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig'%}
+
+	<div class="container mt-4">
+		<h1>Gestion des Disponibilités des Salles</h1>
+
+		{% for salle in salles %}
+			<div class="card mb-4">
+				<div class="card-header">
+					<h5>{{ salle.nom }}
+						- Capacité :
+						{{ salle.capacite }}</h5>
+				</div>
+				<div class="card-body">
+					{% if disponibilites[salle.id] is not empty %}
+						<table class="table table-bordered">
+							<thead>
+								<tr>
+									<th>Date</th>
+									<th>Heure de début</th>
+									<th>Heure de fin</th>
+									<th>Statut</th>
+									<th>Utilisateur</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for reservation in disponibilites[salle.id] %}
+									<tr>
+										<td>{{ reservation.date|date('Y-m-d') }}</td>
+										<td>{{ reservation.startTime|date('H:i') }}</td>
+										<td>{{ reservation.endTime|date('H:i') }}</td>
+										<td>{{ reservation.status }}</td>
+										<td>{{ reservation.user.email }}</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					{% else %}
+						<p>Aucune réservation pour cette salle.</p>
+					{% endif %}
+				</div>
+			</div>
+		{% endfor %}
+	</div>
+
+	{% include 'footer/index.html.twig'%}
+
+{% endblock %}

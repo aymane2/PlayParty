@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+    depends_on:
+      - database
+    environment:
+      - DATABASE_URL=mysql://root@database:3306/salle_projet?serverVersion=8&charset=utf8mb4
+    ports:
+      - "8000:80"
+
+  database:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: salle_projet
+      MYSQL_USER: root
+      MYSQL_PASSWORD:
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - database_data:/var/lib/mysql
+
+  mongodb:
+    image: mongo:latest
+    ports: - "27017:27017"
+    volumes: - mongo_data:/data/db
+
+volumes:
+  database_data:

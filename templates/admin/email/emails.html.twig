@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emails Admin
+{% endblock %}
+
+{% block body %}
+	<h1>Tous les Emails</h1>
+
+	<ul>
+		{% for email in emails %}
+			<li>
+				{{ email.sentAt|date('Y-m-d H:i:s') }}
+				-
+				{{ email.userEmail }}
+				{# Bouton pour voir les emails envoyés/reçus par cet utilisateur #}
+				<a href="{{ path('admin_emails_by_user', { 'userEmail': email.userEmail }) }}" class="btn btn-primary">Voir les emails de cet utilisateur</a>
+			</li>
+		{% endfor %}
+	</ul>
+{% endblock %}

@@ -1,0 +1,19 @@
+/*!***********************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./assets/styles/accesibility.css ***!
+  \***********************************************************************************************************************/
+/*Making the hide element accessible for screen readers*/
+.hide {
+	position: absolute;
+	height: 1px;
+	width: 1px;
+	overflow: hidden;
+	clip: rect(1px 1px 1px 1px);
+	/* IE6, IE7 */
+	clip: rect(1px, 1px, 1px, 1px);
+}
+
+.jumbotron-form input:focus {
+	border: 1.5px solid #3b331a;
+}
+
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiYWNjZXNpYmlsaXR5LmNzcyIsIm1hcHBpbmdzIjoiOzs7QUFBQSx3REFBd0Q7QUFDeEQ7Q0FDQyxrQkFBa0I7Q0FDbEIsV0FBVztDQUNYLFVBQVU7Q0FDVixnQkFBZ0I7Q0FDaEIsMkJBQTJCO0NBQzNCLGFBQWE7Q0FDYiw4QkFBOEI7QUFDL0I7O0FBRUE7Q0FDQywyQkFBMkI7QUFDNUIsQyIsInNvdXJjZXMiOlsid2VicGFjazovLy8uL2Fzc2V0cy9zdHlsZXMvYWNjZXNpYmlsaXR5LmNzcyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKk1ha2luZyB0aGUgaGlkZSBlbGVtZW50IGFjY2Vzc2libGUgZm9yIHNjcmVlbiByZWFkZXJzKi9cbi5oaWRlIHtcblx0cG9zaXRpb246IGFic29sdXRlO1xuXHRoZWlnaHQ6IDFweDtcblx0d2lkdGg6IDFweDtcblx0b3ZlcmZsb3c6IGhpZGRlbjtcblx0Y2xpcDogcmVjdCgxcHggMXB4IDFweCAxcHgpO1xuXHQvKiBJRTYsIElFNyAqL1xuXHRjbGlwOiByZWN0KDFweCwgMXB4LCAxcHgsIDFweCk7XG59XG5cbi5qdW1ib3Ryb24tZm9ybSBpbnB1dDpmb2N1cyB7XG5cdGJvcmRlcjogMS41cHggc29saWQgIzNiMzMxYTtcbn0iXSwibmFtZXMiOltdLCJzb3VyY2VSb290IjoiIn0=*/

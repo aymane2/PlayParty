@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Réservation de la salle
+	{{ salle.nom }}
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig' %}
+
+	<div id="booking" class="section">
+		<div class="section-center">
+			<div class="container">
+				<div class="row">
+					<div class="booking-form">
+						<div class="booking-bg"></div>
+						<div class="form-container">
+							<h3>Trouvez la salle idéale pour votre événement</h3>
+							<p>Indiquez vos critères de recherche ci-dessous :</p>
+
+							{# Afficher les messages flash #}
+							{% for message in app.flashes('notice') %}
+								<div class="alert alert-success">
+									{{ message }}
+								</div>
+							{% endfor %}
+
+							{% for message in app.flashes('error') %}
+								<div class="alert alert-danger">
+									{{ message }}
+								</div>
+							{% endfor %}
+
+							{# Afficher le formulaire de réservation #}
+							{{ form_start(form, { 'action': path('salle_reserver', { 'id': salle.id }), 'method': 'POST', 'class': 'jumbotron-form' }) }}
+							<div class="form-group">
+								<label for="{{ form.date.vars.id }}">{{ form.date.vars.label }}</label>
+								{{ form_widget(form.date, { 'attr': { 'placeholder': 'Date de réservation', 'class': 'form-control' } }) }}
+							</div>
+							<div class="form-group">
+								<label for="{{ form.startTime.vars.id }}">{{ form.startTime.vars.label }}</label>
+								{{ form_widget(form.startTime, { 'attr': { 'placeholder': 'Heure de début', 'class': 'form-control' } }) }}
+							</div>
+							<div class="form-group">
+								<label for="{{ form.endTime.vars.id }}">{{ form.endTime.vars.label }}</label>
+								{{ form_widget(form.endTime, { 'attr': { 'placeholder': 'Heure de fin', 'class': 'form-control' } }) }}
+							</div>
+							<div class="form-group">
+								<label for="{{ form.capacite.vars.id }}">{{ form.capacite.vars.label }}</label>
+								{{ form_widget(form.capacite, { 'attr': { 'placeholder': 'Capacité', 'class': 'form-control', 'min': 1 } }) }}
+							</div>
+							<br>
+							<div class="form-group">
+								<button type="submit" class="btn btn-fill btn-medium">Vérifier la disponibilité</button>
+							</div>
+							{{ form_end(form) }}
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{% include 'footer/index.html.twig' %}
+	{{ encore_entry_link_tags('reserv') }}
+{% endblock %}

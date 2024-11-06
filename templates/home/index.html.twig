@@ -1,0 +1,20 @@
+{% extends 'base.html.twig'%}
+
+{% block title %}
+	{{ parent()  }}
+	- Home
+{% endblock %}
+
+
+{% block body %}
+
+	<body>
+		<dive class="text-center page">
+			{% include 'header/index.html.twig'%}
+			{% include 'slider/index.html.twig'%}
+			{% include 'content/index.html.twig'%}
+			{% include 'footer/index.html.twig'%}
+		</dive>
+	</body>
+
+{% endblock %}

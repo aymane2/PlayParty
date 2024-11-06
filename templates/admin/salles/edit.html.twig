@@ -1,0 +1,26 @@
+{# templates/admin/salles/edit.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Modifier la Salle
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig'%}
+
+	<div class="container mt-4">
+		<h1>Modifier la Salle
+			{{ salle.nom }}</h1>
+
+		{{ form_start(form) }}
+		{{ form_widget(form) }}
+		<button class="btn btn-primary mt-3">Enregistrer</button>
+		{{ form_end(form) }}
+
+		<a href="{{ path('admin_salles') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+	</div>
+	{% include 'footer/index.html.twig'%}
+
+{% endblock %}

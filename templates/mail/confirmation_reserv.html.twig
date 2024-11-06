@@ -1,0 +1,23 @@
+<p>Bonjour{{ user.nom }},</p>
+
+<p>Merci pour votre réservation. Voici les détails :</p>
+
+<ul>
+	<li>
+		<strong>Salle :</strong>
+		{{ reservation.salle.nom }}</li>
+	<li>
+		<strong>Date :</strong>
+		{{ reservation.date|date('d/m/Y') }}</li>
+	<li>
+		<strong>Heure :</strong>
+		{{ reservation.startTime|date('H:i') }}
+		-
+		{{ reservation.endTime|date('H:i') }}</li>
+	<li>
+		<strong>Montant :</strong>
+		{{ reservation.montant }}
+		€</li>
+</ul>
+
+<p>Nous vous remercions pour votre confiance.</p>

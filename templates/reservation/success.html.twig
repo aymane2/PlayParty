@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Success
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig'%}
+
+	<h2>Paiement réussi !</h2>
+
+	<p>Merci
+		{{ reservation.user.nom }}, votre réservation pour la salle
+		<strong>{{ reservation.salle.nom }}</strong>
+		a bien été confirmée.</p>
+
+	<p>Date de réservation :
+		{{ reservation.date|date('d/m/Y') }}</p>
+	<p>Heure de début :
+		{{ reservation.startTime|date('H:i') }}</p>
+	<p>Heure de fin :
+		{{ reservation.endTime|date('H:i') }}</p>
+
+	<p>Le montant de 50 % a été payé avec succès. Vous pouvez maintenant profiter de la salle.</p>
+
+	<a href="{{ path('app_profile_reservations') }}" class="btn btn-primary">Voir mes réservations</a>
+
+	{% include 'footer/index.html.twig'%}
+
+	{{ encore_entry_link_tags('home') }}
+	{{ encore_entry_script_tags('homejs') }}
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	- Register
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig' %}
+
+	<div class="form-body">
+		<div class="row">
+			<div class="form-holder">
+				<div class="form-content">
+					<div class="form-items">
+						{% for flash_error in app.flashes('verify_email_error') %}
+							<div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+						{% endfor %}
+
+						<h3>Inscrivez-vous aujourd'hui</h3>
+						<p>Remplissez les informations ci-dessous.</p>
+
+						{{ form_start(registrationForm, {'attr': {'class': 'requires-validation', 'novalidate': true}}) }}
+						{# Token CSRF pour la sécurité #}
+						<input type="hidden" name="_csrf_token" value="{{ csrf_token('register') }}">
+
+						<div class="col-md-12">
+							{{ form_row(registrationForm.nom, {'attr': {'placeholder': 'Nom de famille', 'class': 'form-control'}}) }}
+							<div class="valid-feedback">Le champ Nom de famille est valide !</div>
+							<div class="invalid-feedback">Le champ Nom de famille ne peut pas être vide !</div>
+						</div>
+
+						<div class="col-md-12 mt-3">
+							{{ form_row(registrationForm.prenom, {'attr': {'placeholder': 'Prénom', 'class': 'form-control'}}) }}
+							<div class="valid-feedback">Le champ Prénom est valide !</div>
+							<div class="invalid-feedback">Le champ Prénom ne peut pas être vide !</div>
+						</div>
+
+						<div class="col-md-12 mt-3">
+							{{ form_row(registrationForm.email, {'attr': {'placeholder': 'Adresse e-mail', 'class': 'form-control'}}) }}
+							<div class="valid-feedback">Le champ E-mail est valide !</div>
+							<div class="invalid-feedback">Le champ E-mail ne peut pas être vide !</div>
+						</div>
+
+						<div class="col-md-12 mt-3">
+							{{ form_row(registrationForm.plainPassword.first, {'attr': {'placeholder': 'Mot de passe', 'class': 'form-control'}}) }}
+							<div class="valid-feedback">Le champ Mot de passe est valide !</div>
+							<div class="invalid-feedback">Le champ Mot de passe ne peut pas être vide !</div>
+						</div>
+
+						<div class="col-md-12 mt-3">
+							{{ form_row(registrationForm.plainPassword.second, {'attr': {'placeholder': 'Confirmez le mot de passe', 'class': 'form-control'}}) }}
+							<div class="valid-feedback">Le champ Confirmation du mot de passe est valide !</div>
+							<div class="invalid-feedback">Le champ Confirmation du mot de passe ne peut pas être vide !</div>
+						</div>
+
+						<div class="form-check mt-3">
+							<input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+							<label class="form-check-label" for="invalidCheck">Je confirme que toutes les données sont correctes</label>
+							<div class="invalid-feedback">Veuillez confirmer que toutes les données saisies sont correctes !</div>
+						</div>
+
+						<div class="form-button mt-3">
+							<button id="submit" type="submit" class="btn btn-primary">Register</button>
+						</div>
+						{{ form_end(registrationForm) }}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{% include 'footer/index.html.twig' %}
+{% endblock %}

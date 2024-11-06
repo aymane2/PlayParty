@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+	-
+					Confirmation
+{% endblock %}
+
+{% block body %}
+	{% include 'header/index.html.twig'%}
+	<h2>Confirmation de la réservation</h2>
+
+	<h3>Informations de la salle</h3>
+	<p>
+		<strong>Nom de la salle :</strong>
+		{{ salle.nom }}</p>
+	<p>
+		<strong>Capacité :</strong>
+		{{ salle.capacite }}
+		personnes</p>
+
+	<h3>Informations de la recherche</h3>
+	<p>
+		<strong>Date :</strong>
+		{{ rechercheData.date|date('d/m/Y') }}</p>
+	<p>
+		<strong>Heure de début :</strong>
+		{{ rechercheData.startTime|date('H:i') }}</p>
+	<p>
+		<strong>Heure de fin :</strong>
+		{{ rechercheData.endTime|date('H:i') }}</p>
+
+	<h3>Prix</h3>
+	<p>
+		<strong>Montant à payer :</strong>
+		{{ prix }}
+		€ (50% du prix total)</p>
+
+	<a href="{{ path('process_payment', { 'id': salle.id }) }}" class="btn btn-primary">Confirmer et payer</a>
+	{% include 'footer/index.html.twig'%}
+
+	{{ encore_entry_link_tags('home') }}
+	{{ encore_entry_script_tags('homejs') }}
+{% endblock %}
